@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeteoPiedra — Aplicación del Tiempo</title>
+  <meta name="description" content="Consulta el tiempo actual y la previsión de las próximas 24 horas de cualquier ciudad del mundo y guarda tus localidades favoritas.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabecera principal con buscador -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="header-top-row">
+          <a href="#inicio" class="brand" id="brand-link" aria-label="MeteoPiedra, inicio">
+            <span class="brand-badge" data-icon="thermostat" data-icon-size="md" aria-hidden="true"></span>
+            <span class="brand-text">
+              <span class="brand-title">MeteoPiedra</span>
+              <span class="brand-subtitle">Pronóstico en tiempo real</span>
+            </span>
+          </a>
+
+          <button
+            id="theme-toggle-btn"
+            class="btn btn-secondary btn-compact theme-toggle-btn"
+            type="button"
+            aria-label="Cambiar a modo oscuro"
+            aria-pressed="false"
+          >
+            <span id="theme-toggle-icon" class="btn-icon" data-icon="dark_mode" data-icon-size="xs" aria-hidden="true"></span>
+            <span id="theme-toggle-label">Oscuro</span>
+          </button>
+        </div>
+
+        <div class="search-wrapper">
+          <form id="search-form" class="search-form" role="search" novalidate>
+            <label for="city-input" class="visually-hidden">Buscar ciudad</label>
+            <div class="search-input-group">
+              <span class="search-input-icon" data-icon="search" data-icon-size="sm" aria-hidden="true"></span>
+              <input
+                id="city-input"
+                class="search-input"
+                type="search"
+                autocomplete="off"
+                placeholder="Buscar ciudad (ej. Madrid, Sevilla, Bogotá)..."
+                aria-label="Buscar ciudad"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="suggestions-list"
+              >
+            </div>
+            <button id="search-submit" class="btn btn-primary" type="submit">
+              <span>Buscar</span>
+            </button>
+          </form>
+
+          <!-- Sugerencias de ciudades al escribir -->
+          <ul
+            id="suggestions-list"
+            class="suggestions-list"
+            role="listbox"
+            aria-label="Sugerencias de ciudades"
+            hidden
+          ></ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main id="inicio" class="container main-content">
+      <h1 class="visually-hidden">Aplicación del tiempo MeteoPiedra</h1>
+
+      <!-- Avisos y feedback visual en el DOM -->
+      <div id="feedback-banner" class="feedback-banner" hidden role="status" aria-live="polite"></div>
+
+      <div class="dashboard-grid">
+        <!-- Columna izquierda: Clima actual y pronóstico 24 horas -->
+        <div class="dashboard-primary">
+          <!-- Clima actual -->
+          <section aria-labelledby="current-weather-heading">
+            <article id="current-weather-card" class="card current-card">
+              <header class="current-header">
+                <div class="current-title-group">
+                  <span class="section-eyebrow">Clima actual</span>
+                  <h2 id="current-weather-heading" class="current-city">Madrid, España</h2>
+                  <p id="current-description" class="current-description">Consultando previsión…</p>
+                  <p id="current-updated" class="current-updated" hidden></p>
+                </div>
+
+                <div class="current-temp-group">
+                  <span id="current-icon" class="current-icon" aria-hidden="true"></span>
+                  <p id="current-temp" class="current-temp">--°C</p>
+                </div>
+              </header>
+
+              <!-- Métricas principales -->
+              <div class="metrics-grid">
+                <div class="metric-card">
+                  <span class="metric-icon" data-icon="device_thermostat" data-icon-size="md" aria-hidden="true"></span>
+                  <div class="metric-content">
+                    <span class="metric-label">Sensación térmica</span>
+                    <span id="current-feels-like" class="metric-value">--°C</span>
+                  </div>
+                </div>
+
+                <div class="metric-card">
+                  <span class="metric-icon" data-icon="water_drop" data-icon-size="md" aria-hidden="true"></span>
+                  <div class="metric-content">
+                    <span class="metric-label">Humedad</span>
+                    <span id="current-humidity" class="metric-value">--%</span>
+                  </div>
+                </div>
+
+                <div class="metric-card">
+                  <span class="metric-icon" data-icon="air" data-icon-size="md" aria-hidden="true"></span>
+                  <div class="metric-content">
+                    <span class="metric-label">Velocidad del viento</span>
+                    <span id="current-wind" class="metric-value">-- km/h</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Mapa de la ciudad (Google Maps iframe bajo demanda) -->
+          <section id="city-map-section" aria-labelledby="city-map-heading" hidden>
+            <article class="card map-card">
+              <header class="card-header">
+                <div class="card-heading-group">
+                  <div class="map-title-row">
+                    <span class="map-title-icon" data-icon="location_on" data-icon-size="sm" aria-hidden="true"></span>
+                    <h2 id="city-map-heading" class="card-title">Mapa de ubicación</h2>
+                  </div>
+                  <p id="city-map-subtitle" class="card-subtitle">Ubicación geográfica de la ciudad seleccionada</p>
+                </div>
+
+                <a
+                  id="city-map-external-link"
+                  class="link-action map-external-link"
+                  href="https://maps.google.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Abrir en Google Maps</span>
+                  <span class="link-action-icon" data-icon="open_in_new" data-icon-size="xs" aria-hidden="true"></span>
+                </a>
+              </header>
+
+              <div id="city-map-container" class="map-frame-container"></div>
+            </article>
+          </section>
+
+          <!-- Clima por horas (próximas 24 horas) -->
+          <section aria-labelledby="hourly-weather-heading">
+            <article id="hourly-weather-card" class="card hourly-card">
+              <header class="card-header">
+                <div class="card-heading-group">
+                  <h2 id="hourly-weather-heading" class="card-title">Próximas 24 horas</h2>
+                  <p id="hourly-city-subtitle" class="card-subtitle">Previsión horaria para Madrid, España</p>
+                </div>
+
+                <button id="save-city-btn" class="btn btn-primary btn-compact" type="button">
+                  <span id="save-city-icon" class="btn-icon" aria-hidden="true"></span>
+                  <span id="save-city-label">Guardar ciudad</span>
+                </button>
+              </header>
+
+              <!-- Vista compacta en cuadrícula -->
+              <div id="hourly-grid" class="hourly-grid" aria-live="polite"></div>
+
+              <!-- Vista detallada hora a hora -->
+              <div id="hourly-detail-wrapper" class="hourly-detail-wrapper" hidden>
+                <table class="hourly-table">
+                  <caption class="visually-hidden">Previsión detallada para las próximas 24 horas</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Hora</th>
+                      <th scope="col">Estado</th>
+                      <th scope="col">Temp.</th>
+                      <th scope="col">Sensación</th>
+                      <th scope="col">Humedad</th>
+                      <th scope="col">Viento</th>
+                    </tr>
+                  </thead>
+                  <tbody id="hourly-detail-body"></tbody>
+                </table>
+              </div>
+
+              <footer class="card-footer">
+                <button
+                  id="toggle-hourly-view-btn"
+                  class="link-action"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="hourly-detail-wrapper"
+                >
+                  <span id="toggle-hourly-view-label">Ver detalle hora a hora</span>
+                  <span id="toggle-hourly-view-icon" class="link-action-icon" aria-hidden="true"></span>
+                </button>
+              </footer>
+            </article>
+          </section>
+        </div>
+
+        <!-- Columna derecha: Localidades guardadas -->
+        <aside class="dashboard-sidebar" aria-labelledby="saved-cities-heading">
+          <section class="card saved-card">
+            <header class="card-header saved-header">
+              <div class="card-heading-group">
+                <h2 id="saved-cities-heading" class="card-title">Ciudades guardadas</h2>
+                <p class="card-subtitle">Acceso rápido sin duplicados</p>
+              </div>
+              <span id="saved-count-badge" class="count-badge" aria-label="Número de ciudades guardadas">0</span>
+            </header>
+
+            <ul id="saved-cities-list" class="saved-cities-list"></ul>
+
+            <p id="saved-empty-state" class="empty-state" hidden>
+              Aún no tienes ciudades guardadas. Pulsa «Gestionar ciudades guardadas» o «Guardar ciudad» para tener tus localidades siempre a mano.
+            </p>
+
+            <footer class="card-footer">
+              <button
+                id="open-manage-modal-btn"
+                class="link-action"
+                type="button"
+                aria-haspopup="dialog"
+                aria-controls="manage-cities-modal"
+              >
+                <span>Gestionar ciudades guardadas</span>
+                <span class="link-action-icon" data-icon="arrow_forward" data-icon-size="xs" aria-hidden="true"></span>
+              </button>
+            </footer>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-text">MeteoPiedra · Datos meteorológicos de Open-Meteo</p>
+        <p class="footer-text">Actualizado cada hora</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Ventana modal para añadir y gestionar localidades guardadas -->
+  <dialog id="manage-cities-modal" class="modal" aria-labelledby="modal-title" aria-describedby="modal-subtitle">
+    <div class="modal-surface">
+      <header class="modal-header">
+        <div class="card-heading-group">
+          <h2 id="modal-title" class="card-title">Gestionar ciudades guardadas</h2>
+          <p id="modal-subtitle" class="card-subtitle">Añade nuevas localidades o administra tu lista</p>
+        </div>
+        <button id="close-manage-modal-btn" class="icon-btn" type="button" aria-label="Cerrar ventana">
+          <span data-icon="close" data-icon-size="sm" aria-hidden="true"></span>
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <!-- Feedback visual dentro de la modal -->
+        <div id="modal-feedback" class="feedback-banner" hidden role="status" aria-live="polite"></div>
+
+        <!-- Formulario para añadir una nueva localidad -->
+        <section class="modal-section" aria-labelledby="modal-add-heading">
+          <h3 id="modal-add-heading" class="modal-section-title">Añadir localidad</h3>
+          <div class="modal-search-wrapper">
+            <form id="modal-add-form" class="search-form" novalidate>
+              <label for="modal-city-input" class="visually-hidden">Buscar ciudad para guardar</label>
+              <div class="search-input-group">
+                <span class="search-input-icon" data-icon="search" data-icon-size="sm" aria-hidden="true"></span>
+                <input
+                  id="modal-city-input"
+                  class="search-input"
+                  type="search"
+                  autocomplete="off"
+                  placeholder="Escribe una ciudad (ej. Valencia, Lima, México)..."
+                  aria-label="Buscar ciudad para guardar"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="modal-suggestions-list"
+                >
+              </div>
+              <button id="modal-add-submit" class="btn btn-primary" type="submit">
+                <span>Añadir</span>
+              </button>
+            </form>
+
+            <ul
+              id="modal-suggestions-list"
+              class="suggestions-list"
+              role="listbox"
+              aria-label="Sugerencias de ciudades para añadir"
+              hidden
+            ></ul>
+          </div>
+        </section>
+
+        <!-- Lista gestionable de localidades guardadas -->
+        <section class="modal-section" aria-labelledby="modal-list-heading">
+          <div class="modal-list-header">
+            <div class="modal-list-title-group">
+              <h3 id="modal-list-heading" class="modal-section-title">Localidades guardadas</h3>
+              <span id="modal-count-badge" class="count-badge">0</span>
+            </div>
+
+            <div class="clear-all-controls">
+              <button id="clear-all-btn" class="btn btn-ghost-danger btn-compact" type="button" hidden>
+                <span>Eliminar todas</span>
+              </button>
+              <div id="clear-all-confirm" class="confirm-inline" hidden>
+                <span class="confirm-inline-text">¿Vaciar lista?</span>
+                <button id="confirm-clear-all-btn" class="btn btn-danger btn-xs" type="button">Sí, vaciar</button>
+                <button id="cancel-clear-all-btn" class="btn btn-secondary btn-xs" type="button">Cancelar</button>
+              </div>
+            </div>
+          </div>
+
+          <ul id="modal-saved-list" class="saved-cities-list modal-saved-list"></ul>
+
+          <p id="modal-empty-state" class="empty-state" hidden>
+            No hay localidades guardadas en este momento. Usa el buscador de arriba para añadir tu primera ciudad.
+          </p>
+        </section>
+      </div>
+
+      <footer class="modal-footer">
+        <p class="footer-text">Los cambios se guardan automáticamente en este navegador.</p>
+        <button id="modal-done-btn" class="btn btn-secondary btn-compact" type="button">
+          <span>Cerrar</span>
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Scripts en orden sin dependencias externas -->
+  <script src="assets/js/icons.js" defer></script>
+  <script src="assets/js/weather-api.js" defer></script>
+  <script src="assets/js/storage.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

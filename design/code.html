@@ -1,0 +1,876 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeteoPiedra — Aplicación del Tiempo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#780026',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9F1239',
+        'light-on-primary-container': '#FFADB6',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD8A42',
+        'light-on-secondary-container': '#682C00',
+        'light-tertiary': '#004231',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005C45',
+        'light-on-tertiary-container': '#88D2B5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#251819',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#EDD4D5',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F0',
+        'light-surface-container': '#FFE9EA',
+        'light-surface-container-high': '#FCE2E3',
+        'light-surface-container-highest': '#F6DDDE',
+        'light-on-surface': '#251819',
+        'light-surface-variant': '#FDDADC',
+        'light-on-surface-variant': '#594143',
+        'light-outline': '#8C7072',
+        'light-outline-variant': '#E0BEC1',
+        'light-inverse-surface': '#3C2C2E',
+        'light-inverse-on-surface': '#FFECED',
+        'light-inverse-primary': '#FFB2BA',
+        'dark-primary': '#FFB2BA',
+        'dark-on-primary': '#670020',
+        'dark-primary-container': '#9F1239',
+        'dark-on-primary-container': '#FFADB6',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#8BD5B8',
+        'dark-on-tertiary': '#003829',
+        'dark-tertiary-container': '#005C45',
+        'dark-on-tertiary-container': '#88D2B5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1D1011',
+        'dark-on-background': '#F6DDDE',
+        'dark-surface': '#1D1011',
+        'dark-surface-dim': '#1D1011',
+        'dark-surface-bright': '#453536',
+        'dark-surface-container-lowest': '#170B0C',
+        'dark-surface-container-low': '#251819',
+        'dark-surface-container': '#2A1C1D',
+        'dark-surface-container-high': '#352627',
+        'dark-surface-container-highest': '#413132',
+        'dark-on-surface': '#F6DDDE',
+        'dark-surface-variant': '#594143',
+        'dark-on-surface-variant': '#E0BEC1',
+        'dark-outline': '#A8898C',
+        'dark-outline-variant': '#594143',
+        'dark-inverse-surface': '#F6DDDE',
+        'dark-inverse-on-surface': '#3C2C2E',
+        'dark-inverse-primary': '#B32446',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Cabecera centrada con buscador -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-md md:py-gutter-lg flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">thermostat</span>
+          </span>
+          <div>
+            <h1 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">MeteoPiedra</h1>
+            <p class="text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Pronóstico en tiempo real</p>
+          </div>
+        </div>
+
+        <div class="relative w-full md:max-w-lg">
+          <form id="search-form" class="flex items-stretch gap-gutter-sm" novalidate>
+            <label for="city-input" class="sr-only">Buscar ciudad</label>
+            <div class="relative flex-1 flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+              <input id="city-input" type="search" autocomplete="off" placeholder="Buscar ciudad (ej. Madrid, Sevilla, Bogotá)..." aria-label="Buscar ciudad" aria-autocomplete="list" aria-controls="suggestions-list" class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change">
+            </div>
+            <button id="search-submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-lg">Buscar</span>
+            </button>
+          </form>
+
+          <!-- Desplegable de sugerencias -->
+          <ul id="suggestions-list" role="listbox" aria-label="Sugerencias de ciudades" hidden data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="absolute left-0 right-0 top-full mt-1 z-30 rounded bg-light-surface-container-lowest border border-light-outline-variant divide-y divide-light-outline-variant overflow-hidden"></ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Zona de feedback visual en el DOM (sin alert/confirm) -->
+      <div id="feedback-banner" hidden role="status" aria-live="polite"></div>
+
+      <!-- Rejilla principal de 2 columnas en escritorio -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Columna izquierda: Clima actual + Pronóstico próximas 24 horas -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- Clima actual -->
+          <section aria-labelledby="current-weather-heading">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-lg">
+              <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="text-label-sm text-light-secondary font-medium" data-design-text-token="label-sm">Clima actual</span>
+                  <h2 id="current-weather-heading" class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Madrid, España</h2>
+                  <p id="current-description" class="text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">Mayormente despejado</p>
+                </div>
+
+                <div class="flex items-center gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span id="current-icon" class="material-symbols-outlined text-[44px] text-light-secondary" aria-hidden="true">partly_cloudy_day</span>
+                    <p id="current-temp" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">18°C</p>
+                  </div>
+                </div>
+              </header>
+
+              <!-- Métricas principales -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">device_thermostat</span>
+                  <div class="flex flex-col">
+                    <span class="text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sensación térmica</span>
+                    <span id="current-feels-like" class="font-mono text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">17°C</span>
+                  </div>
+                </div>
+
+                <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">water_drop</span>
+                  <div class="flex flex-col">
+                    <span class="text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Humedad</span>
+                    <span id="current-humidity" class="font-mono text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">48%</span>
+                  </div>
+                </div>
+
+                <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">air</span>
+                  <div class="flex flex-col">
+                    <span class="text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Velocidad del viento</span>
+                    <span id="current-wind" class="font-mono text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">14 km/h</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Clima por horas (próximas 24 horas) -->
+          <section aria-labelledby="hourly-weather-heading">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-lg rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 id="hourly-weather-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Próximas 24 horas</h2>
+                  <p id="hourly-city-subtitle" class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Previsión horaria para Madrid, España</p>
+                </div>
+
+                <button id="save-city-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                  <span id="save-city-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_add</span>
+                  <span id="save-city-label" data-design-text-token="label-lg">Guardar ciudad</span>
+                </button>
+              </header>
+
+              <!-- Rejilla de 24 horas -->
+              <div id="hourly-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-gutter-sm">
+                <!-- Generado dinámicamente con createElement y appendChild -->
+              </div>
+
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-end">
+                <a href="../pronostico-horas/VistaPronosticoHoras.html" class="inline-flex items-center gap-gutter-xs text-label-lg text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+                  <span data-design-text-token="label-lg">Ver detalle hora a hora</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+          </section>
+
+        </div>
+
+        <!-- Columna derecha: Localidades guardadas -->
+        <aside class="lg:col-span-4" aria-labelledby="saved-cities-heading">
+          <section class="p-gutter-lg rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="saved-cities-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Ciudades guardadas</h2>
+                <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Acceso rápido sin duplicados</p>
+              </div>
+              <span id="saved-count-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">2</span>
+            </header>
+
+            <ul id="saved-cities-list" data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="flex flex-col gap-gutter-sm">
+              <!-- Generado dinámicamente con createElement y appendChild -->
+            </ul>
+
+            <p id="saved-empty-state" hidden class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Aún no tienes ciudades guardadas. Busca una localidad y pulsa «Guardar ciudad» para tenerla siempre a mano.
+            </p>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-end">
+              <a href="../ciudades-guardadas/VistaCiudadesGuardadas.html" class="inline-flex items-center gap-gutter-xs text-label-lg text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+                <span data-design-text-token="label-lg">Gestionar ciudades guardadas</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </section>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+        <p class="text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">MeteoPiedra · Datos meteorológicos de Open-Meteo</p>
+        <p class="text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Actualizado cada hora</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'meteopiedra_ciudades_guardadas';
+
+      var memorySavedCities = [
+        { id: 'madrid-es', name: 'Madrid', country: 'España', latitude: 40.4165, longitude: -3.7026, temp: 18, code: 2 },
+        { id: 'barcelona-es', name: 'Barcelona', country: 'España', latitude: 41.3888, longitude: 2.159, temp: 20, code: 0 }
+      ];
+
+      var state = {
+        currentCity: {
+          id: 'madrid-es',
+          name: 'Madrid',
+          country: 'España',
+          latitude: 40.4165,
+          longitude: -3.7026
+        },
+        savedCities: [],
+        suggestions: [],
+        debounceTimer: null
+      };
+
+      // Referencias DOM
+      var searchForm = document.getElementById('search-form');
+      var cityInput = document.getElementById('city-input');
+      var suggestionsList = document.getElementById('suggestions-list');
+      var feedbackBanner = document.getElementById('feedback-banner');
+
+      var currentHeading = document.getElementById('current-weather-heading');
+      var currentDescription = document.getElementById('current-description');
+      var currentIcon = document.getElementById('current-icon');
+      var currentTemp = document.getElementById('current-temp');
+      var currentFeelsLike = document.getElementById('current-feels-like');
+      var currentHumidity = document.getElementById('current-humidity');
+      var currentWind = document.getElementById('current-wind');
+
+      var hourlySubtitle = document.getElementById('hourly-city-subtitle');
+      var hourlyGrid = document.getElementById('hourly-grid');
+      var saveCityBtn = document.getElementById('save-city-btn');
+      var saveCityIcon = document.getElementById('save-city-icon');
+      var saveCityLabel = document.getElementById('save-city-label');
+
+      var savedCitiesList = document.getElementById('saved-cities-list');
+      var savedCountBadge = document.getElementById('saved-count-badge');
+      var savedEmptyState = document.getElementById('saved-empty-state');
+
+      // Mapeo de códigos WMO de Open-Meteo a español + Material Symbol
+      function mapWeatherCode(code) {
+        if (code === 0) return { label: 'Despejado', icon: 'sunny' };
+        if (code === 1 || code === 2) return { label: 'Poco nuboso', icon: 'partly_cloudy_day' };
+        if (code === 3) return { label: 'Nublado', icon: 'cloud' };
+        if (code === 45 || code === 48) return { label: 'Niebla', icon: 'foggy' };
+        if (code >= 51 && code <= 57) return { label: 'Llovizna', icon: 'rainy' };
+        if (code >= 61 && code <= 67) return { label: 'Lluvia', icon: 'rainy' };
+        if (code >= 71 && code <= 77) return { label: 'Nieve', icon: 'ac_unit' };
+        if (code >= 80 && code <= 82) return { label: 'Chubascos', icon: 'rainy' };
+        if (code >= 95 && code <= 99) return { label: 'Tormenta', icon: 'thunderstorm' };
+        return { label: 'Variable', icon: 'partly_cloudy_day' };
+      }
+
+      // Almacenamiento seguro en localStorage con try/catch
+      function loadSavedCities() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              state.savedCities = parsed;
+              return;
+            }
+          }
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(memorySavedCities));
+          state.savedCities = memorySavedCities.slice();
+        } catch (err) {
+          state.savedCities = memorySavedCities.slice();
+        }
+      }
+
+      function persistSavedCities() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedCities));
+        } catch (err) {
+          memorySavedCities = state.savedCities.slice();
+        }
+      }
+
+      // Feedback visual en el DOM (sin alert ni innerHTML)
+      function showFeedback(message, type) {
+        while (feedbackBanner.firstChild) {
+          feedbackBanner.removeChild(feedbackBanner.firstChild);
+        }
+
+        var isError = type === 'error';
+        feedbackBanner.setAttribute('role', isError ? 'alert' : 'status');
+        feedbackBanner.className = isError
+          ? 'flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-error-container text-light-on-error-container border border-light-error/30'
+          : 'flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant';
+
+        var leftGroup = document.createElement('div');
+        leftGroup.className = 'flex items-center gap-gutter-sm';
+
+        var iconEl = document.createElement('span');
+        iconEl.className = isError
+          ? 'material-symbols-outlined text-[20px] text-light-on-error-container'
+          : 'material-symbols-outlined text-[20px] text-light-tertiary';
+        iconEl.setAttribute('aria-hidden', 'true');
+        iconEl.textContent = isError ? 'error' : 'check_circle';
+
+        var textEl = document.createElement('span');
+        textEl.className = 'text-body-md';
+        textEl.setAttribute('data-design-text-token', 'body-md');
+        textEl.textContent = message;
+
+        leftGroup.appendChild(iconEl);
+        leftGroup.appendChild(textEl);
+
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.setAttribute('aria-label', 'Cerrar aviso');
+        closeBtn.className = 'inline-flex items-center justify-center w-8 h-8 rounded hover:bg-light-surface-container transition-colors duration-state-change';
+
+        var closeIcon = document.createElement('span');
+        closeIcon.className = 'material-symbols-outlined text-[18px]';
+        closeIcon.setAttribute('aria-hidden', 'true');
+        closeIcon.textContent = 'close';
+        closeBtn.appendChild(closeIcon);
+
+        closeBtn.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          feedbackBanner.hidden = true;
+        });
+
+        feedbackBanner.appendChild(leftGroup);
+        feedbackBanner.appendChild(closeBtn);
+        feedbackBanner.hidden = false;
+      }
+
+      function hideFeedback() {
+        feedbackBanner.hidden = true;
+      }
+
+      function formatCityTitle(city) {
+        return city.country ? city.name + ', ' + city.country : city.name;
+      }
+
+      function buildCityId(city) {
+        return (city.name + '-' + (city.country || '')).toLowerCase().replace(/\s+/g, '-');
+      }
+
+      function isCitySaved(cityId) {
+        return state.savedCities.some(function (item) {
+          return item.id === cityId;
+        });
+      }
+
+      function updateSaveButtonState() {
+        var currentId = state.currentCity.id || buildCityId(state.currentCity);
+        var saved = isCitySaved(currentId);
+
+        if (saved) {
+          saveCityIcon.textContent = 'bookmark_added';
+          saveCityLabel.textContent = 'Guardada';
+          saveCityBtn.className = 'inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant font-body text-label-lg transition-colors duration-state-change';
+        } else {
+          saveCityIcon.textContent = 'bookmark_add';
+          saveCityLabel.textContent = 'Guardar ciudad';
+          saveCityBtn.className = 'inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change';
+        }
+      }
+
+      // Renderizado de ciudades guardadas (sin innerHTML)
+      function renderSavedCities() {
+        while (savedCitiesList.firstChild) {
+          savedCitiesList.removeChild(savedCitiesList.firstChild);
+        }
+
+        savedCountBadge.textContent = String(state.savedCities.length);
+        savedEmptyState.hidden = state.savedCities.length > 0;
+
+        state.savedCities.forEach(function (city) {
+          var li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-gutter-sm p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change';
+
+          var selectBtn = document.createElement('button');
+          selectBtn.type = 'button';
+          selectBtn.className = 'flex-1 text-left flex items-center justify-between gap-gutter-sm px-gutter-xs py-gutter-xs rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+
+          var nameGroup = document.createElement('div');
+          nameGroup.className = 'flex flex-col';
+
+          var nameSpan = document.createElement('span');
+          nameSpan.className = 'text-body-lg text-light-on-surface';
+          nameSpan.setAttribute('data-design-text-token', 'body-lg');
+          nameSpan.textContent = city.name;
+
+          var countrySpan = document.createElement('span');
+          countrySpan.className = 'text-label-sm text-light-on-surface-variant';
+          countrySpan.setAttribute('data-design-text-token', 'label-sm');
+          countrySpan.textContent = city.country || '';
+
+          nameGroup.appendChild(nameSpan);
+          nameGroup.appendChild(countrySpan);
+
+          var tempSpan = document.createElement('span');
+          tempSpan.className = 'font-mono text-mono-md text-light-primary tabular-nums';
+          tempSpan.setAttribute('data-design-text-token', 'mono-md');
+          tempSpan.textContent = typeof city.temp === 'number' ? Math.round(city.temp) + '°C' : '--°C';
+
+          selectBtn.appendChild(nameGroup);
+          selectBtn.appendChild(tempSpan);
+
+          selectBtn.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            hideFeedback();
+            fetchWeatherForCity(city);
+          });
+
+          var deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.setAttribute('aria-label', 'Eliminar ' + city.name);
+          deleteBtn.className = 'inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-error-container hover:text-light-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change shrink-0';
+
+          var delIcon = document.createElement('span');
+          delIcon.className = 'material-symbols-outlined text-[20px]';
+          delIcon.setAttribute('aria-hidden', 'true');
+          delIcon.textContent = 'delete';
+          deleteBtn.appendChild(delIcon);
+
+          deleteBtn.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            state.savedCities = state.savedCities.filter(function (item) {
+              return item.id !== city.id;
+            });
+            persistSavedCities();
+            renderSavedCities();
+            updateSaveButtonState();
+            showFeedback('Se eliminó «' + city.name + '» de tus ciudades guardadas.', 'info');
+          });
+
+          li.appendChild(selectBtn);
+          li.appendChild(deleteBtn);
+          savedCitiesList.appendChild(li);
+        });
+      }
+
+      // Renderizado de pronóstico 24 horas (sin innerHTML)
+      function renderHourlyForecast(hoursData) {
+        while (hourlyGrid.firstChild) {
+          hourlyGrid.removeChild(hourlyGrid.firstChild);
+        }
+
+        hoursData.forEach(function (hourItem) {
+          var card = document.createElement('div');
+          card.className = 'p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-gutter-xs';
+
+          var timeEl = document.createElement('span');
+          timeEl.className = 'font-mono text-label-sm text-light-on-surface-variant tabular-nums';
+          timeEl.setAttribute('data-design-text-token', 'label-sm');
+          timeEl.textContent = hourItem.hour;
+
+          var iconEl = document.createElement('span');
+          iconEl.className = 'material-symbols-outlined text-[24px] text-light-secondary';
+          iconEl.setAttribute('aria-hidden', 'true');
+          iconEl.textContent = hourItem.icon;
+
+          var tempEl = document.createElement('span');
+          tempEl.className = 'font-headline text-title-md text-light-on-surface tabular-nums';
+          tempEl.setAttribute('data-design-text-token', 'title-md');
+          tempEl.textContent = Math.round(hourItem.temp) + '°C';
+
+          var descEl = document.createElement('span');
+          descEl.className = 'text-label-sm text-light-on-surface-variant';
+          descEl.setAttribute('data-design-text-token', 'label-sm');
+          descEl.textContent = hourItem.label;
+
+          card.appendChild(timeEl);
+          card.appendChild(iconEl);
+          card.appendChild(tempEl);
+          card.appendChild(descEl);
+          hourlyGrid.appendChild(card);
+        });
+      }
+
+      function renderDefaultHourlyFallback() {
+        var baseHour = 14;
+        var sampleTemps = [18, 19, 19, 18, 17, 15, 14, 13, 12, 11, 11, 10, 10, 9, 9, 10, 11, 12, 14, 15, 17, 18, 19, 20];
+        var sampleCodes = [2, 1, 1, 0, 0, 0, 1, 2, 2, 3, 3, 2, 1, 0, 0, 0, 1, 1, 2, 2, 1, 0, 0, 1];
+        var items = [];
+        for (var i = 0; i < 24; i++) {
+          var h = (baseHour + i) % 24;
+          var hh = (h < 10 ? '0' : '') + h + ':00';
+          var mapped = mapWeatherCode(sampleCodes[i]);
+          items.push({
+            hour: hh,
+            temp: sampleTemps[i],
+            icon: mapped.icon,
+            label: mapped.label
+          });
+        }
+        renderHourlyForecast(items);
+      }
+
+      function applyWeatherData(city, data) {
+        state.currentCity = {
+          id: city.id || buildCityId(city),
+          name: city.name,
+          country: city.country || '',
+          latitude: city.latitude,
+          longitude: city.longitude,
+          temp: data.current.temperature_2m,
+          code: data.current.weather_code
+        };
+
+        var fullTitle = formatCityTitle(state.currentCity);
+        var mappedCurrent = mapWeatherCode(data.current.weather_code);
+
+        currentHeading.textContent = fullTitle;
+        currentDescription.textContent = mappedCurrent.label;
+        currentIcon.textContent = mappedCurrent.icon;
+        currentTemp.textContent = Math.round(data.current.temperature_2m) + '°C';
+        currentFeelsLike.textContent = Math.round(data.current.apparent_temperature) + '°C';
+        currentHumidity.textContent = Math.round(data.current.relative_humidity_2m) + '%';
+        currentWind.textContent = Math.round(data.current.wind_speed_10m) + ' km/h';
+
+        hourlySubtitle.textContent = 'Previsión horaria para ' + fullTitle;
+
+        var hourlyItems = [];
+        if (data.hourly && Array.isArray(data.hourly.time)) {
+          var nowIso = data.current.time || '';
+          var startIdx = 0;
+          for (var i = 0; i < data.hourly.time.length; i++) {
+            if (data.hourly.time[i] >= nowIso) {
+              startIdx = i;
+              break;
+            }
+          }
+          for (var j = startIdx; j < Math.min(startIdx + 24, data.hourly.time.length); j++) {
+            var timeStr = data.hourly.time[j];
+            var hhmm = timeStr.indexOf('T') !== -1 ? timeStr.split('T')[1].slice(0, 5) : timeStr;
+            var hCode = data.hourly.weather_code ? data.hourly.weather_code[j] : 0;
+            var hMapped = mapWeatherCode(hCode);
+            hourlyItems.push({
+              hour: hhmm,
+              temp: data.hourly.temperature_2m[j],
+              icon: hMapped.icon,
+              label: hMapped.label
+            });
+          }
+        }
+
+        if (hourlyItems.length > 0) {
+          renderHourlyForecast(hourlyItems);
+        }
+
+        // Actualizar temperatura en lista de guardadas si existe
+        state.savedCities = state.savedCities.map(function (saved) {
+          if (saved.id === state.currentCity.id) {
+            return Object.assign({}, saved, { temp: state.currentCity.temp, code: state.currentCity.code });
+          }
+          return saved;
+        });
+        persistSavedCities();
+        renderSavedCities();
+        updateSaveButtonState();
+      }
+
+      function fetchWeatherForCity(city) {
+        var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(city.latitude) +
+          '&longitude=' + encodeURIComponent(city.longitude) +
+          '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m' +
+          '&hourly=temperature_2m,weather_code&forecast_days=2&timezone=auto';
+
+        fetch(url)
+          .then(function (res) {
+            if (!res.ok) throw new Error('Error de red');
+            return res.json();
+          })
+          .then(function (data) {
+            applyWeatherData(city, data);
+          })
+          .catch(function () {
+            // Si el entorno está sin conexión, actualizamos la ciudad seleccionada con datos coherentes
+            state.currentCity = Object.assign({}, city, { id: city.id || buildCityId(city) });
+            var fullTitle = formatCityTitle(state.currentCity);
+            currentHeading.textContent = fullTitle;
+            hourlySubtitle.textContent = 'Previsión horaria para ' + fullTitle;
+            updateSaveButtonState();
+          });
+      }
+
+      function renderSuggestions(results) {
+        while (suggestionsList.firstChild) {
+          suggestionsList.removeChild(suggestionsList.firstChild);
+        }
+
+        if (!results || results.length === 0) {
+          suggestionsList.hidden = true;
+          return;
+        }
+
+        results.forEach(function (item) {
+          var li = document.createElement('li');
+          li.setAttribute('role', 'option');
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:bg-light-surface-container-low transition-colors duration-state-change';
+
+          var titleSpan = document.createElement('span');
+          titleSpan.className = 'text-label-lg text-light-on-surface';
+          titleSpan.setAttribute('data-design-text-token', 'label-lg');
+          titleSpan.textContent = item.name;
+
+          var subSpan = document.createElement('span');
+          subSpan.className = 'text-label-sm text-light-on-surface-variant';
+          subSpan.setAttribute('data-design-text-token', 'label-sm');
+          var regionParts = [];
+          if (item.admin1) regionParts.push(item.admin1);
+          if (item.country) regionParts.push(item.country);
+          subSpan.textContent = regionParts.join(', ');
+
+          btn.appendChild(titleSpan);
+          btn.appendChild(subSpan);
+
+          btn.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            suggestionsList.hidden = true;
+            cityInput.value = item.name;
+            hideFeedback();
+            fetchWeatherForCity({
+              id: buildCityId(item),
+              name: item.name,
+              country: item.country || '',
+              latitude: item.latitude,
+              longitude: item.longitude
+            });
+          });
+
+          li.appendChild(btn);
+          suggestionsList.appendChild(li);
+        });
+
+        suggestionsList.hidden = false;
+      }
+
+      function searchCitySuggestions(query) {
+        var url = 'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(query) + '&count=5&language=es&format=json';
+        fetch(url)
+          .then(function (res) {
+            if (!res.ok) throw new Error('Error de búsqueda');
+            return res.json();
+          })
+          .then(function (data) {
+            renderSuggestions(data.results || []);
+          })
+          .catch(function () {
+            suggestionsList.hidden = true;
+          });
+      }
+
+      // Eventos
+      cityInput.addEventListener('input', function () {
+        var query = cityInput.value.trim();
+        if (state.debounceTimer) {
+          clearTimeout(state.debounceTimer);
+        }
+        if (query.length < 2) {
+          suggestionsList.hidden = true;
+          return;
+        }
+        state.debounceTimer = setTimeout(function () {
+          searchCitySuggestions(query);
+        }, 250);
+      });
+
+      searchForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        suggestionsList.hidden = true;
+        var query = cityInput.value.trim();
+        if (!query) {
+          showFeedback('Escribe el nombre de una ciudad para buscar su previsión.', 'error');
+          return;
+        }
+
+        var url = 'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(query) + '&count=1&language=es&format=json';
+        fetch(url)
+          .then(function (res) {
+            if (!res.ok) throw new Error('Error de red');
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data.results || data.results.length === 0) {
+              showFeedback('No se encontró ninguna ciudad llamada «' + query + '». Comprueba el nombre e inténtalo de nuevo.', 'error');
+              return;
+            }
+            hideFeedback();
+            var match = data.results[0];
+            fetchWeatherForCity({
+              id: buildCityId(match),
+              name: match.name,
+              country: match.country || '',
+              latitude: match.latitude,
+              longitude: match.longitude
+            });
+          })
+          .catch(function () {
+            showFeedback('No se pudo conectar con Open-Meteo en este momento.', 'error');
+          });
+      });
+
+      saveCityBtn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var cityId = state.currentCity.id || buildCityId(state.currentCity);
+        if (isCitySaved(cityId)) {
+          showFeedback('«' + state.currentCity.name + '» ya está en tu lista de ciudades guardadas.', 'info');
+          return;
+        }
+
+        state.savedCities.unshift({
+          id: cityId,
+          name: state.currentCity.name,
+          country: state.currentCity.country || '',
+          latitude: state.currentCity.latitude,
+          longitude: state.currentCity.longitude,
+          temp: typeof state.currentCity.temp === 'number' ? state.currentCity.temp : 18,
+          code: typeof state.currentCity.code === 'number' ? state.currentCity.code : 2
+        });
+
+        persistSavedCities();
+        renderSavedCities();
+        updateSaveButtonState();
+        showFeedback('«' + state.currentCity.name + '» se ha guardado en tus localidades.', 'info');
+      });
+
+      document.addEventListener('click', function (ev) {
+        if (!searchForm.contains(ev.target) && !suggestionsList.contains(ev.target)) {
+          suggestionsList.hidden = true;
+        }
+      });
+
+      // Inicialización
+      loadSavedCities();
+      renderDefaultHourlyFallback();
+      renderSavedCities();
+      updateSaveButtonState();
+      fetchWeatherForCity(state.currentCity);
+    })();
+  </script>
+
+
+</body></html>
